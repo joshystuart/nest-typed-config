@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-var-requires */
-import type { plainToClass as _plainToClass } from 'class-transformer';
+import type { plainToInstance as _plainToInstance } from 'class-transformer';
 import type { validateSync as _validateSync } from 'class-validator';
 
 // Resolve class-validator, class-transformer from root node_modules to avoid decorator metadata conflicts
@@ -15,7 +15,7 @@ try {
 }
 export const { validateSync } = classValidatorModule;
 
-let classTransformerModule: { plainToClass: typeof _plainToClass };
+let classTransformerModule: { plainToInstance: typeof _plainToInstance };
 try {
   const classTransformerModulePath = require.resolve('class-transformer', {
     paths: ['../..', '.'],
@@ -25,4 +25,4 @@ try {
   /* istanbul ignore next */
   classTransformerModule = require('class-transformer');
 }
-export const { plainToClass } = classTransformerModule;
+export const { plainToInstance } = classTransformerModule;

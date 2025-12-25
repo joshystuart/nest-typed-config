@@ -10,7 +10,7 @@ import {
 import { forEachDeep } from './utils/for-each-deep.util';
 import { identity } from './utils/identity.util';
 import { debug } from './utils/debug.util';
-import { validateSync, plainToClass } from './utils/imports.util';
+import { validateSync, plainToInstance } from './utils/imports.util';
 
 @Module({})
 export class TypedConfigModule {
@@ -129,7 +129,7 @@ export class TypedConfigModule {
     Config: ClassConstructor<any>,
     options?: Partial<ValidatorOptions>,
   ) {
-    const config = plainToClass(Config, rawConfig, {
+    const config = plainToInstance(Config, rawConfig, {
       exposeDefaultValues: true,
     });
     // defaults to strictest validation rules

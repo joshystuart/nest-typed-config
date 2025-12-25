@@ -503,7 +503,7 @@ TypedConfigModule.forRoot({
     fileLoader(),
     dotenvLoader({
       separator: '__',
-      keyTransformer: (key) =>
+      keyTransformer: key =>
         key
           .toLowerCase()
           .replace(/(?<!_)_([a-z])/g, (_, p1) => p1.toUpperCase()),
@@ -541,7 +541,7 @@ TypedConfigModule.forRoot({
     fileLoader(), // Local config for development
     dotenvLoader({
       separator: '__',
-      keyTransformer: (key) =>
+      keyTransformer: key =>
         key
           .toLowerCase()
           .replace(/(?<!_)_([a-z])/g, (_, p1) => p1.toUpperCase()),
@@ -551,6 +551,7 @@ TypedConfigModule.forRoot({
 ```
 
 > **Tip:**
+>
 > - Adjust the `keyTransformer` function to match your naming conventions as needed.
 > - It is recommended to document this usage in your codebase for team clarity and maintainability.
 
@@ -737,7 +738,7 @@ If the default `validate` function doesn't suite your use case, you can provide 
 TypedConfigModule.forRoot({
   schema: RootConfig,
   validate: (rawConfig: any) => {
-    const config = plainToClass(RootConfig, rawConfig);
+    const config = plainToInstance(RootConfig, rawConfig);
     const schemaErrors = validateSync(config, {
       forbidUnknownValues: true,
       whitelist: true,
